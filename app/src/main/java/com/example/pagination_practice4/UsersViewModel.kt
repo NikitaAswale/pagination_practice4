@@ -9,4 +9,6 @@ class UsersViewModel : ViewModel() {
     private val repository = UsersRepository()
 
     val character : Flow<PagingData<Results>> = repository.getPosts()
+
+
 }
