@@ -4,7 +4,8 @@ import androidx.paging.PagingSource
 import androidx.paging.PagingState
 
 class UsersPagingSource(
-    private val apiService: UsersAPIService ): PagingSource<Int, Results>()
+    private val apiService: UsersAPIService
+): PagingSource<Int, Results>()
 {
 
     override suspend fun load(params: LoadParams<Int>): LoadResult<Int, Results> {

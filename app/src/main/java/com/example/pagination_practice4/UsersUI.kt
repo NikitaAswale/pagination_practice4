@@ -1,6 +1,7 @@
 package com.example.pagination_practice4
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,6 +28,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -35,12 +37,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavController
 import androidx.paging.LoadState
 import androidx.paging.compose.collectAsLazyPagingItems
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun UsersUI(viewModel: UsersViewModel = viewModel()) {
+fun UsersUI(viewModel: UsersViewModel = viewModel(), navController: NavController) {
 
     val character = viewModel.character.collectAsLazyPagingItems()
 
@@ -115,9 +118,10 @@ fun UsersUI(viewModel: UsersViewModel = viewModel()) {
             LazyColumn() {
                 items(character.itemCount) { index ->
                     character[index]?.let {
-                        UsersList(character = it)
+                        UsersList(character = it, navController)
                     }
                 }
+
                 character.apply {
                     when {
                         loadState.refresh is LoadState.Loading -> {
@@ -166,7 +170,7 @@ fun UsersUI(viewModel: UsersViewModel = viewModel()) {
 }
 
 @Composable
-fun UsersList(character : Results){
+fun UsersList(character : Results, navController: NavController){
     Card(
         modifier = Modifier.fillMaxWidth().padding(16.dp),
         elevation = CardDefaults.cardElevation(4.dp),
@@ -182,7 +186,10 @@ fun UsersList(character : Results){
                 "${character.name}",
                 fontWeight = FontWeight.Bold,
                 fontSize = 20.sp,
-                color = Color.Black
+                color = Color.Black,
+                modifier = Modifier.clickable {
+                    (navController.navigate("Screen2/${character.name}/${character.gender}/${character.location.name}/${character.origin.name}"))
+                }
             )
             Spacer(Modifier.height(10.dp))
 
@@ -219,20 +226,20 @@ fun UsersList(character : Results){
 
             Row(Modifier.fillMaxWidth()) {
 
-                Row() {
+                Row(Modifier.weight(1f)) {
                     Icon(Icons.Default.LocationOn, contentDescription = "")
 
                     Text(
                         "${character.location.name}",
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color.DarkGray
+                        color = Color.DarkGray,
                     )
                 }
 
                 Spacer(Modifier.width(12.dp))
 
-                Row() {
+                Row(Modifier.weight(1f)) {
                     Icon(Icons.Default.LocationOn, contentDescription = "")
 
                     Text(
